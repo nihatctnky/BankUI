@@ -1,3 +1,4 @@
+
 # Resolve react_native_pods.rb with node to allow for hoisting
 require Pod::Executable.execute_command('node', ['-p',
   'require.resolve(
@@ -19,9 +20,13 @@ target 'BankUI' do
 
   use_react_native!(
     :path => config[:reactNativePath],
-    # An absolute path to your application root.
+    :hermes_enabled => true,     # ✅ Hermes aktif olmalı
+    :fabric_enabled => true,     # ✅ RN 0.82 ve Reanimated 3.18+ için şart
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
+
+  # ✅ RNReanimated’ı ve RNWorklets’i doğru şekilde çözmek için bu satır şart
+  pod 'RNReanimated', :path => '../node_modules/react-native-reanimated'
 
   post_install do |installer|
     react_native_post_install(

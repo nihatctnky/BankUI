@@ -1,45 +1,48 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React, { useState } from 'react';
+import { View, StyleSheet, StatusBar } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import Header from './src/sections/Header';
+import Card from './src/sections/Card';
+import Transactions from './src/sections/Transactions';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+const App = () => {
+  const [isDarkMode, setIsDarkMode] = useState(false);
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+  const toggleTheme = () => setIsDarkMode(prev => !prev);
 
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
+    <>
+     
+      <View
+        style={[
+          StyleSheet.absoluteFill,
+          { backgroundColor: isDarkMode ? '#000' : '#fff' },
+        ]}
       />
-    </View>
-  );
-}
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
+      <SafeAreaView style={{ flex: 1 }}>
+        <StatusBar
+          translucent
+          backgroundColor="transparent"
+          barStyle={isDarkMode ? 'light-content' : 'dark-content'}
+        />
+
+        <View style={styles.content}>
+          <Header isDarkMode={isDarkMode} toggleTheme={toggleTheme} />
+          <Card />
+          <Transactions isDarkMode={isDarkMode} />
+        </View>
+      </SafeAreaView>
+    </>
+  );
+};
 
 export default App;
+
+const styles = StyleSheet.create({
+  content: {
+    flex: 1,
+    marginVertical: 50,
+    padding:18,
+  },
+});
